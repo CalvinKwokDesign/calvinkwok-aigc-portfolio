@@ -1,0 +1,416 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #060608;
+  --bg-secondary: #0a0a0d;
+  --bg-tertiary: #121218;
+  --text-primary: #f0f0f5;
+  --text-secondary: #888899;
+  --text-tertiary: #444455;
+  --accent: #00f0ff;
+  --accent-secondary: #ff3366;
+  --accent-tertiary: #aaff88;
+  --accent-warning: #ffaa44;
+  --accent-dim: #00a0aa;
+  --accent-glow: rgba(0, 240, 255, 0.15);
+  --accent-secondary-glow: rgba(255, 51, 102, 0.15);
+  --border-color: #1a1a24;
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --max-width: 1700px;
+  --section-padding: 160px 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* ========================================
+   CRT / TERMINAL EFFECTS
+   ======================================== */
+
+/* Subtle global scanline - very light to avoid perf impact */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 240, 255, 0.006) 3px,
+    rgba(0, 240, 255, 0.006) 6px
+  );
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Global vignette overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.35) 100%
+  );
+  pointer-events: none;
+  z-index: 9997;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.025;
+  pointer-events: none;
+  z-index: 9996;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR (Terminal/Progress bar style)
+   ======================================== */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-left: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    to bottom,
+    var(--accent),
+    var(--accent-dim)
+  );
+  border-radius: 0;
+  box-shadow: 0 0 6px var(--accent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg-secondary);
+}
+
+/* ========================================
+   SELECTION
+   ======================================== */
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+  text-shadow: none;
+}
+
+::-moz-selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.03em;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin-bottom: 80px;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-label::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================
+   KEYFRAME ANIMATIONS
+   ======================================== */
+
+/* Glitch effect */
+@keyframes glitch {
+  0%, 90%, 100% {
+    transform: translate(0);
+    text-shadow: none;
+  }
+  91% {
+    transform: translate(-3px, 1px);
+    text-shadow: 2px 0 var(--accent-secondary), -2px 0 var(--accent);
+  }
+  92% {
+    transform: translate(3px, -1px);
+    text-shadow: -2px 0 var(--accent-secondary), 2px 0 var(--accent);
+  }
+  93% {
+    transform: translate(-2px, 2px);
+    text-shadow: 2px 0 var(--accent-secondary), -2px 0 var(--accent);
+  }
+  94% {
+    transform: translate(2px, -2px);
+    text-shadow: -1px 0 var(--accent-secondary), 1px 0 var(--accent);
+  }
+  95% {
+    transform: translate(-1px, 1px);
+    text-shadow: 1px 0 var(--accent-secondary);
+  }
+  96% {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* Data stream animation - vertical scrolling text effect */
+@keyframes dataStream {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* Flicker effect - terminal screen flicker */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  5% { opacity: 0.95; }
+  10% { opacity: 1; }
+  15% { opacity: 0.9; }
+  20% { opacity: 1; }
+  50% { opacity: 1; }
+  55% { opacity: 0.95; }
+  60% { opacity: 1; }
+  80% { opacity: 1; }
+  85% { opacity: 0.9; }
+  90% { opacity: 1; }
+}
+
+/* Blinking cursor animation */
+@keyframes blink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--accent-glow), 0 0 4px var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--accent-glow), 0 0 8px var(--accent), 0 0 60px rgba(0, 240, 255, 0.05);
+  }
+}
+
+/* Data pulse - for status indicators */
+@keyframes dataPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+  }
+}
+
+/* Scanline drift */
+@keyframes scanDrift {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Text glow pulse */
+@keyframes textGlow {
+  0%, 100% {
+    text-shadow: 0 0 4px var(--accent), 0 0 8px rgba(0, 240, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 8px var(--accent), 0 0 16px rgba(0, 240, 255, 0.5), 0 0 24px rgba(0, 240, 255, 0.2);
+  }
+}
+
+/* Utility animation classes */
+.u-glitch {
+  animation: glitch 4s infinite;
+}
+
+.u-glitch:hover {
+  animation: glitch 0.3s infinite;
+}
+
+.u-flicker {
+  animation: flicker 6s infinite;
+}
+
+.u-data-stream {
+  animation: dataStream 8s linear infinite;
+}
+
+.u-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Corner brackets utility - HUD style */
+.corner-brackets {
+  position: relative;
+}
+
+.corner-brackets::before,
+.corner-brackets::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--accent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-brackets::before {
+  top: -2px;
+  left: -2px;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.corner-brackets::after {
+  bottom: -2px;
+  right: -2px;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .section-title {
+    font-size: 36px;
+  }
+
+  :root {
+    --section-padding: 100px 0;
+  }
+}

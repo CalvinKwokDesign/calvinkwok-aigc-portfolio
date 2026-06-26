@@ -1,0 +1,402 @@
+/* ========================================
+   NAVBAR — Cyberpunk / Terminal HUD
+   ======================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(6, 6, 8, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.12);
+}
+
+/* Top scanline / tick pattern */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0px,
+    var(--accent) 8px,
+    transparent 8px,
+    transparent 16px,
+    var(--accent-dim) 16px,
+    var(--accent-dim) 20px,
+    transparent 20px,
+    transparent 32px
+  );
+  opacity: 0.6;
+}
+
+/* Subtle bottom border with cyan glow */
+.navbar::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 240, 255, 0.3) 20%,
+    var(--accent) 50%,
+    rgba(0, 240, 255, 0.3) 80%,
+    transparent 100%
+  );
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.4), 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+.navbar.scrolled {
+  background: rgba(6, 6, 8, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ========================================
+   INNER LAYOUT
+   ======================================== */
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 60px;
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* Left side — "// NAV" code comment */
+.codeComment {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  position: absolute;
+  left: 0;
+  top: 2px;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.6;
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .codeComment {
+    display: block;
+  }
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+
+.logo {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  text-transform: uppercase;
+  position: relative;
+  padding-left: 24px;
+}
+
+/* Blinking chevron/cursor before logo text */
+.logo::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+  animation: blink 1.2s step-end infinite;
+  text-shadow: 0 0 8px var(--accent), 0 0 16px rgba(0, 240, 255, 0.5);
+}
+
+.logoText {
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo:hover {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.5);
+}
+
+.logo:hover .logoText {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+   ======================================== */
+
+.navLinks {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 8px 16px;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+}
+
+/* Code-style numbering (01., 02., etc.) */
+.num {
+  color: var(--accent);
+  font-size: 9px;
+  opacity: 0.5;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  transition: all 0.25s ease;
+}
+
+/* Hover: glitch / text-shadow shift */
+.navLink:hover {
+  color: var(--text-primary);
+  background: rgba(0, 240, 255, 0.04);
+  border-left-color: rgba(0, 240, 255, 0.2);
+  border-right-color: rgba(0, 240, 255, 0.2);
+  text-shadow:
+    -1px 0 rgba(255, 51, 102, 0.7),
+    1px 0 rgba(0, 240, 255, 0.7);
+}
+
+.navLink:hover .num {
+  opacity: 1;
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+}
+
+/* Active nav item styles */
+.navLink.active {
+  color: var(--accent);
+  background: rgba(0, 240, 255, 0.06);
+  border-left-color: var(--accent);
+  border-right-color: rgba(0, 240, 255, 0.3);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+.navLink.active .num {
+  opacity: 1;
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+}
+
+/* Active: data-pulse underline indicator */
+.navLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 16px;
+  right: 16px;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent), 0 0 12px rgba(0, 240, 255, 0.5);
+  animation: dataPulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   STATUS INDICATOR (Right side)
+   ======================================== */
+
+.statusSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-tertiary);
+  box-shadow: 0 0 4px var(--accent-tertiary), 0 0 8px rgba(170, 255, 136, 0.4);
+  animation: dataPulse 2.5s ease-in-out infinite;
+  position: relative;
+}
+
+.statusDot::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 50%;
+  border: 1px solid rgba(170, 255, 136, 0.3);
+  animation: ringPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes ringPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.statusText {
+  color: var(--accent-tertiary);
+  font-weight: 500;
+}
+
+/* ========================================
+   CTA BUTTON — Terminal style [ LET'S TALK ]
+   ======================================== */
+
+.ctaButton {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 8px 18px;
+  position: relative;
+  transition: all 0.3s ease;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ctaBracket {
+  color: var(--accent);
+  font-weight: 400;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.4);
+}
+
+.ctaText {
+  padding: 0 6px;
+  position: relative;
+}
+
+.ctaButton:hover {
+  color: var(--bg-primary);
+  background: var(--accent);
+  text-shadow: none;
+  box-shadow: 0 0 12px var(--accent), 0 0 24px rgba(0, 240, 255, 0.3), inset 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.ctaButton:hover .ctaBracket {
+  color: var(--bg-primary);
+  text-shadow: none;
+}
+
+.ctaButton:active {
+  transform: scale(0.97);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1200px) {
+  .inner {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner {
+    padding: 0 24px;
+    height: 56px;
+  }
+
+  .navLinks {
+    gap: 0;
+  }
+
+  .navLink {
+    font-size: 10px;
+    padding: 6px 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .num {
+    display: none;
+  }
+
+  .logo {
+    font-size: 13px;
+    padding-left: 18px;
+  }
+
+  .logo::before {
+    font-size: 12px;
+  }
+
+  .statusIndicator {
+    display: none;
+  }
+
+  .ctaButton {
+    font-size: 9px;
+    padding: 6px 10px;
+  }
+
+  .ctaText {
+    padding: 0 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navLinks {
+    display: none;
+  }
+}

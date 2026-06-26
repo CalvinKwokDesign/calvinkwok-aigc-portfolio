@@ -1,0 +1,627 @@
+/* =========================================
+   SERVICES SECTION - Code Block / TUI Style
+   ========================================= */
+
+.services {
+  padding: 120px 0;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Watermark */
+.watermark {
+  position: absolute;
+  bottom: 40px;
+  right: 5%;
+  font-family: var(--font-heading);
+  font-size: clamp(120px, 18vw, 280px);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(0, 240, 255, 0.04);
+  letter-spacing: -0.05em;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 60px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Terminal prompt header */
+.termPrompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 10px 16px;
+  background: rgba(0, 240, 255, 0.03);
+  border: 1px solid var(--border-color);
+  border-bottom: none;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+.promptUser {
+  color: var(--accent-tertiary);
+  font-weight: 700;
+}
+.promptSep { color: var(--text-tertiary); }
+.promptPath { color: var(--accent-secondary); }
+.promptSym {
+  color: var(--accent-tertiary);
+  font-weight: 700;
+  margin-left: 4px;
+}
+.promptCmd {
+  color: var(--text-primary);
+}
+.promptCursor {
+  display: inline-block;
+  width: 8px;
+  height: 16px;
+  background: var(--accent);
+  animation: blink 1s step-end infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Section label */
+.sectionLabel {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 50px;
+}
+.lineNo {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-tertiary);
+  padding-right: 16px;
+  border-right: 1px solid var(--border-color);
+  user-select: none;
+  min-width: 36px;
+  text-align: right;
+}
+.labelText {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.labelLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-color), transparent);
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* =========================================
+   TUI PANEL (left)
+   ========================================= */
+.tuiPanel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  position: sticky;
+  top: 100px;
+}
+.tuiHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+.tuiDots {
+  display: flex;
+  gap: 6px;
+}
+.tuiDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dotRed    { background: #ff5f57; }
+.dotYellow { background: #febc2e; }
+.dotGreen  { background: #28c840; }
+.tuiTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  flex: 1;
+  margin-left: 8px;
+}
+.tuiVer {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+}
+.tuiBody {
+  padding: 20px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.tuiInfo {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  letter-spacing: 0.05em;
+}
+.tuiInfoKey {
+  color: var(--text-tertiary);
+}
+.tuiInfoVal {
+  color: var(--text-secondary);
+}
+.tuiOk {
+  color: var(--accent-tertiary) !important;
+}
+.tuiDivider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 12px 0;
+  position: relative;
+}
+.tuiDivider::before,
+.tuiDivider::after {
+  content: '+';
+  position: absolute;
+  top: -9px;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1;
+}
+.tuiDivider::before { left: -4px; }
+.tuiDivider::after { right: -4px; }
+
+.tuiMenuHeader {
+  display: grid;
+  grid-template-columns: 40px 1fr 60px;
+  gap: 8px;
+  padding: 6px 0;
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  border-bottom: 1px dashed var(--border-color);
+  margin-bottom: 4px;
+}
+.tuiColKey { color: var(--text-tertiary); }
+.tuiColLabel { color: var(--text-tertiary); }
+.tuiColStatus { text-align: right; color: var(--text-tertiary); }
+
+.tuiMenuItem {
+  display: grid;
+  grid-template-columns: 40px 1fr 60px;
+  gap: 8px;
+  padding: 7px 0;
+  transition: all 0.2s ease;
+  cursor: default;
+  letter-spacing: 0.03em;
+}
+.tuiMenuItem:hover {
+  background: rgba(0,240,255,0.05);
+  padding-left: 4px;
+}
+.tuiMenuItem:hover .tuiColLabel {
+  color: var(--accent);
+}
+.tuiMenuItem .tuiColKey { color: var(--accent); font-weight: 700; }
+.tuiMenuItem .tuiColLabel { color: var(--text-secondary); transition: color 0.2s ease; }
+.tuiMenuItem .tuiColStatus { text-align: right; font-size: 10px; }
+.statusOn {
+  color: var(--accent-tertiary) !important;
+  animation: dataPulse 2s ease-in-out infinite;
+}
+.statusIdle {
+  color: var(--text-tertiary) !important;
+}
+
+@keyframes dataPulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+.tuiFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.05em;
+}
+.tuiKeyHint {
+  color: var(--accent-secondary);
+  border: 1px solid rgba(255,51,102,0.3);
+  padding: 1px 4px;
+  margin-right: 4px;
+}
+
+/* =========================================
+   CARDS COLUMN (right)
+   ========================================= */
+.cardsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.cardsHeader {
+  margin-bottom: 10px;
+}
+.title {
+  font-family: var(--font-heading);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  position: relative;
+}
+.titleComment {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.titleCursor {
+  display: inline-block;
+  width: 10px;
+  height: 48px;
+  background: var(--accent);
+  margin-left: 8px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: var(--border-color);
+}
+
+/* =========================================
+   SERVICE CARD (code block style)
+   ========================================= */
+.card {
+  position: relative;
+  background: var(--bg-secondary);
+  padding: 28px 28px 28px 64px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+/* Left accent border */
+.cardAccent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--border-color);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.card:hover .cardAccent {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+  width: 4px;
+}
+
+/* Cut corner top-right */
+.cardCut {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: transparent var(--bg-primary) transparent transparent;
+  transition: border-color 0.3s ease;
+}
+.card:hover .cardCut {
+  border-color: transparent var(--accent) transparent transparent;
+}
+.cardCut::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 20px;
+  background: var(--border-color);
+  transform: rotate(-45deg);
+  transform-origin: top right;
+}
+
+/* Gutter with line number */
+.cardGutter {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  background: rgba(0,0,0,0.2);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  padding-top: 28px;
+}
+.gutterLine {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  user-select: none;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+/* Card head */
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.cardIcon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-tertiary);
+  transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+  flex-shrink: 0;
+  background: var(--bg-primary);
+}
+.card:hover .cardIcon {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 16px rgba(0,240,255,0.25), inset 0 0 12px rgba(0,240,255,0.05);
+  transform: scale(1.05);
+}
+.cardFn {
+  flex: 1;
+  padding-top: 4px;
+}
+.fnName {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+  line-height: 1.2;
+}
+.fnParen {
+  color: var(--accent-secondary);
+  font-weight: 400;
+}
+.card:hover .fnName {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(0,240,255,0.3);
+}
+.fnStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+.fnStatusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-tertiary);
+  box-shadow: 0 0 6px currentColor;
+  animation: dataPulse 2s ease-in-out infinite;
+}
+.card:hover .fnStatus {
+  color: var(--accent);
+}
+
+/* Description */
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  flex: 1;
+  transition: color 0.3s ease;
+}
+.card:hover .cardDesc {
+  color: var(--text-primary);
+}
+.descPrefix {
+  font-family: var(--font-mono);
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+/* Params */
+.cardParams {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.param {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--accent-secondary);
+  padding: 3px 8px;
+  background: rgba(255,51,102,0.05);
+  border: 1px solid rgba(255,51,102,0.15);
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+.card:hover .param {
+  border-color: rgba(255,51,102,0.3);
+}
+
+/* Hover prompt */
+.cardPrompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px dashed var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: transparent;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.3s ease;
+}
+.card:hover .cardPrompt {
+  color: var(--accent-tertiary);
+  opacity: 1;
+  transform: translateX(0);
+}
+.promptArrow {
+  color: var(--accent-tertiary);
+  font-weight: 700;
+  font-size: 14px;
+}
+.promptText {
+  color: var(--accent);
+  letter-spacing: 0.1em;
+}
+
+/* Card hover cyan tint */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,240,255,0.03) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.card:hover::before {
+  opacity: 1;
+}
+.card:hover {
+  background: var(--bg-tertiary);
+  border-color: rgba(0,240,255,0.15);
+}
+
+/* =========================================
+   TERMINAL FOOTER
+   ========================================= */
+.termFooter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+}
+.termFooterPrompt {
+  color: var(--accent-tertiary);
+  font-weight: 700;
+}
+.termFooterText {
+  color: var(--text-secondary);
+}
+.termFooterOut {
+  color: var(--accent);
+  margin-left: auto;
+}
+
+/* Fade-in */
+[data-fade] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+[data-fade].visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1200px) {
+  .inner { padding: 0 40px; }
+  .layout { gap: 30px; grid-template-columns: 260px 1fr; }
+}
+
+@media (max-width: 968px) {
+  .services { padding: 100px 0; }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .tuiPanel {
+    position: static;
+    max-width: 400px;
+  }
+  .cardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .inner { padding: 0 24px; }
+  .card {
+    padding: 24px 20px 24px 56px;
+    min-height: auto;
+  }
+  .cardGutter { width: 40px; }
+  .fnName { font-size: 16px; }
+  .title { font-size: 36px; }
+  .titleCursor { height: 32px; }
+  .termFooter { font-size: 10px; gap: 8px; }
+  .termFooterOut { margin-left: 0; width: 100%; }
+  .cardIcon { width: 38px; height: 38px; font-size: 14px; }
+}
